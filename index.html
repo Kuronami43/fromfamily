@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>原生家庭情绪体检 · 30题看清你身上的痕迹</title>
+<style>
+/* SECTION: base */
+:root{
+  --bg:#07080b;
+  --bg2:#0d0f14;
+  --card:#12161d;
+  --ink:#e4dfd8;
+  --ink2:#b0a89e;
+  --dim:#736b61;
+  --line:rgba(255,255,255,.065);
+  --accent:#c96b46;
+  --accent-bright:#d97a4f;
+  --accent-soft:rgba(201,107,70,.13);
+  --violet:#9d8fc4;
+  --violet-soft:rgba(157,143,196,.1);
+  --ok:#6fae8e;
+  --blood:rgba(122,44,34,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  letter-spacing:.01em;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+/* 颗粒质感，压住画面的"轻" */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* 暗角，让四周沉下去 */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 6%,rgba(0,0,0,0) 14%,rgba(0,0,0,.4) 66%,rgba(0,0,0,.78) 100%);
+}
+.app{
+  max-width:640px;
+  margin:0 auto;
+  padding:0 20px 56px;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+p{margin:0 0 14px;}
+p:last-child{margin-bottom:0;}
+
+/* SECTION: hero */
+.hero{
+  position:relative;
+  padding:64px 0 40px;
+  text-align:left;
+}
+.hero::before{
+  content:"";
+  position:fixed;
+  top:-200px;left:50%;
+  transform:translateX(-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(201,107,70,.11),rgba(122,44,34,.05) 42%,transparent 66%);
+  filter:blur(14px);
+  pointer-events:none;
+  z-index:0;
+  animation:breathe 13s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{opacity:.5;transform:translateX(-50%) scale(1);}
+  50%{opacity:.78;transform:translateX(-50%) scale(1.07);}
+}
+.hero>*{position:relative;z-index:1;}
+.eyebrow{
+  display:inline-block;
+  font-size:12.5px;
+  letter-spacing:.18em;
+  color:#b9714f;
+  border:1px solid rgba(122,44,34,.6);
+  padding:5px 13px;
+  border-radius:99px;
+  margin-bottom:24px;
+  background:rgba(122,44,34,.14);
+}
+h1{
+  font-size:clamp(26px,7.2vw,34px);
+  line-height:1.44;
+  font-weight:600;
+  margin:0 0 20px;
+  letter-spacing:-.02em;
+  text-shadow:0 2px 26px rgba(0,0,0,.6);
+}
+h1 .hl{
+  color:var(--accent-bright);
+  white-space:nowrap;
+  position:relative;
+}
+.lede{
+  color:var(--ink2);
+  font-size:16px;
+  margin-bottom:22px;
+}
+.lede em{
+  font-style:normal;
+  color:var(--ink);
+  border-bottom:1px solid rgba(201,107,70,.5);
+  padding-bottom:1px;
+}
+.heavy{
+  margin:0 0 28px;
+  padding:13px 0 13px 16px;
+  border-left:2px solid var(--blood);
+  font-size:14px;
+  line-height:1.85;
+  color:#8f877d;
+  background:linear-gradient(90deg,rgba(122,44,34,.11),transparent 88%);
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 9px;
+  margin-bottom:32px;
+}
+.meta span{
+  font-size:12.5px;
+  color:var(--dim);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:5px 10px;
+  background:rgba(255,255,255,.015);
+}
+.cta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-height:56px;
+  border-radius:13px;
+  background:linear-gradient(100deg,#b0553a,#8e3f2b);
+  color:#f7ece4;
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:.03em;
+  border:1px solid rgba(255,180,150,.16);
+  box-shadow:0 14px 38px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4) inset;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.cta:active{transform:scale(.985);box-shadow:0 8px 20px -14px rgba(0,0,0,.9);}
+.cta-sub{
+  text-align:center;
+  font-size:12.5px;
+  color:var(--dim);
+  margin-top:14px;
+  line-height:1.75;
+}
+.note{
+  margin-top:38px;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:rgba(255,255,255,.014);
+  font-size:13px;
+  color:var(--dim);
+  line-height:1.85;
+}
+.note b{color:var(--ink2);font-weight:500;}
+
+/* SECTION: quiz */
+.quizbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:14px 0 11px;
+  background:linear-gradient(180deg,#07080b 60%,rgba(7,8,11,.9));
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.qbar-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.qbar-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.btn-back{
+  width:34px;height:34px;
+  flex:0 0 auto;
+  border-radius:50%;
+  border:1px solid var(--line);
+  color:var(--dim);
+  font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  transition:color .15s,border-color .15s;
+}
+.btn-back:active{color:var(--ink);border-color:var(--ink2);}
+.dim-name{
+  font-size:12.5px;
+  color:#8d81ad;
+  letter-spacing:.08em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.qcount{
+  font-size:12.5px;
+  color:var(--dim);
+  font-variant-numeric:tabular-nums;
+  flex:0 0 auto;
+}
+.track{
+  height:3px;
+  border-radius:99px;
+  background:rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.track i{
+  display:block;
+  height:100%;
+  width:0%;
+  border-radius:99px;
+  background:linear-gradient(90deg,rgba(122,44,34,.9),var(--accent));
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+}
+.qcard{
+  padding:38px 0 130px;
+}
+.qcard.in{animation:fadeUp .46s cubic-bezier(.22,.7,.3,1) both;}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.qintro{
+  font-size:12.5px;
+  color:var(--dim);
+  letter-spacing:.05em;
+  margin-bottom:16px;
+}
+.qtext{
+  font-size:clamp(19px,5.1vw,23px);
+  line-height:1.6;
+  font-weight:600;
+  margin:0 0 28px;
+  letter-spacing:-.01em;
+  color:#ded8d0;
+}
+.opts{display:flex;flex-direction:column;gap:11px;}
+.opt{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  width:100%;
+  text-align:left;
+  padding:16px 16px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.018);
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.6;
+  min-height:56px;
+  transition:border-color .16s,background .16s,transform .12s;
+}
+.opt:active{transform:scale(.99);}
+.opt .badge{
+  flex:0 0 auto;
+  width:24px;height:24px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  color:var(--dim);
+  font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
+  transition:all .16s;
+}
+.opt.sel{
+  border-color:rgba(201,107,70,.5);
+  background:var(--accent-soft);
+  color:var(--ink);
+}
+.opt.sel .badge{
+  border-color:var(--accent-bright);
+  background:var(--accent-bright);
+  color:#1a0e08;
+}
+@media (hover:hover){
+  .opt:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.038);}
+  .opt:hover .badge{border-color:rgba(255,255,255,.34);color:var(--ink2);}
+}
+
+/* SECTION: echo (居中弹窗) */
+.echo{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(3,4,6,.76);
+  backdrop-filter:blur(7px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .42s ease,visibility .42s;
+}
+.echo.on{opacity:1;visibility:visible;}
+.echo-inner{
+  width:100%;
+  max-width:460px;
+  border-radius:16px;
+  padding:26px 22px 20px;
+  background:linear-gradient(168deg,#191419,#10141b);
+  border:1px solid rgba(122,44,34,.5);
+  box-shadow:0 26px 70px -18px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.02) inset;
+  transform:translateY(12px) scale(.975);
+  transition:transform .44s cubic-bezier(.22,.8,.28,1);
+}
+.echo.on .echo-inner{transform:translateY(0) scale(1);}
+.echo-label{
+  font-size:11.5px;
+  letter-spacing:.2em;
+  color:#b9714f;
+  margin-bottom:12px;
+}
+.echo-text{
+  font-size:16.5px;
+  line-height:1.8;
+  color:#ddd6cd;
+  margin-bottom:20px;
+}
+.echo-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  min-height:46px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.11);
+  color:var(--ink2);
+  font-size:14.5px;
+  background:rgba(255,255,255,.03);
+}
+.echo-btn:active{background:rgba(255,255,255,.08);}
+
+/* SECTION: gate */
+.gate{
+  padding:56px 0 40px;
+}
+.gate-badge{
+  display:inline-block;
+  font-size:11.5px;
+  letter-spacing:.16em;
+  color:#b9714f;
+  border:1px solid rgba(122,44,34,.55);
+  border-radius:99px;
+  padding:4px 12px;
+  margin-bottom:24px;
+  background:rgba(122,44,34,.13);
+}
+.gate h2{
+  font-size:clamp(24px,6.6vw,29px);
+  line-height:1.5;
+  font-weight:600;
+  margin:0 0 16px;
+  letter-spacing:-.015em;
+}
+.gate .gate-lede{
+  color:var(--ink2);
+  font-size:15px;
+  line-height:1.85;
+  margin-bottom:22px;
+}
+.gate-list{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-bottom:24px;
+}
+.gate-item{
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  padding:13px 15px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:rgba(255,255,255,.02);
+  font-size:14px;
+  color:var(--ink2);
+  line-height:1.65;
+}
+.gate-item span{
+  flex:0 0 auto;
+  color:#b9714f;
+  font-size:11.5px;
+  padding-top:3px;
+  letter-spacing:.04em;
+}
+.gate-warn{
+  padding:14px 0 14px 15px;
+  border-left:2px solid var(--blood);
+  background:linear-gradient(90deg,rgba(122,44,34,.12),transparent 90%);
+  font-size:13.5px;
+  color:#8f877d;
+  line-height:1.8;
+  margin-bottom:28px;
+}
+.gateform{
+  border:1px solid rgba(201,107,70,.24);
+  border-radius:15px;
+  padding:22px 19px;
+  background:linear-gradient(170deg,rgba(201,107,70,.07),rgba(157,143,196,.035));
+}
+.gateform label{
+  display:block;
+  font-size:12.5px;
+  color:var(--dim);
+  margin-bottom:9px;
+  letter-spacing:.03em;
+}
+.codeinput{
+  width:100%;
+  min-height:50px;
+  padding:0 14px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.42);
+  color:var(--ink);
+  font-size:16px;
+  letter-spacing:.18em;
+  outline:none;
+  text-align:center;
+}
+.codeinput:focus{border-color:rgba(201,107,70,.55);}
+.gatebtn{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;
+  min-height:52px;
+  margin-top:13px;
+  border-radius:10px;
+  background:linear-gradient(100deg,#b0553a,#8e3f2b);
+  color:#f7ece4;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.03em;
+  border:1px solid rgba(255,180,150,.14);
+}
+.gatebtn:active{opacity:.9;}
+.hint{
+  font-size:11.5px;
+  color:#655e55;
+  margin-top:13px;
+  line-height:1.8;
+  text-align:center;
+}
+.err{color:#e0796b;font-size:12.5px;margin-top:11px;display:none;text-align:center;}
+.err.on{display:block;}
+
+/* SECTION: result */
+.result{padding:38px 0 0;}
+.rhead{text-align:center;margin-bottom:30px;}
+.rbadge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;height:52px;
+  border-radius:50%;
+  border:1px solid rgba(122,44,34,.65);
+  color:#b9714f;
+  font-size:17px;
+  letter-spacing:.06em;
+  margin-bottom:18px;
+  background:radial-gradient(circle,rgba(122,44,34,.22),transparent 72%);
+}
+.rkicker{
+  font-size:12.5px;
+  letter-spacing:.18em;
+  color:var(--dim);
+  margin-bottom:9px;
+}
+.rname{
+  font-size:clamp(26px,7vw,32px);
+  font-weight:600;
+  margin:0 0 15px;
+  letter-spacing:-.015em;
+}
+.rtags{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  margin-bottom:22px;
+}
+.rtags span{
+  font-size:12px;
+  color:#9186b3;
+  border:1px solid rgba(157,143,196,.24);
+  background:var(--violet-soft);
+  border-radius:99px;
+  padding:4px 11px;
+}
+.load{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:7px;
+  margin-bottom:7px;
+}
+.load-num{
+  font-size:42px;
+  font-weight:600;
+  color:#c4644a;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.load-unit{font-size:14px;color:var(--dim);}
+.load-cap{
+  text-align:center;
+  font-size:12.5px;
+  color:var(--dim);
+  margin-bottom:32px;
+  line-height:1.85;
+  padding:0 6px;
+}
+.section{
+  border-top:1px solid var(--line);
+  padding:28px 0;
+}
+.section:first-of-type{border-top:none;}
+.stitle{
+  font-size:13px;
+  letter-spacing:.15em;
+  color:var(--dim);
+  margin:0 0 17px;
+}
+.bars{display:flex;flex-direction:column;gap:16px;}
+.bar-row{display:flex;flex-direction:column;gap:7px;}
+.bar-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  font-size:13.5px;
+  color:var(--ink2);
+}
+.bar-top b{font-weight:500;}
+.bar-top i{font-style:normal;font-size:12px;color:var(--dim);}
+.bar-bg{
+  height:6px;
+  border-radius:99px;
+  background:rgba(255,255,255,.055);
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  width:0;
+  border-radius:99px;
+  background:linear-gradient(90deg,rgba(122,44,34,.95),rgba(201,107,70,.95));
+  transition:width .85s cubic-bezier(.3,.7,.2,1);
+}
+.portrait p{
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.9;
+}
+.portrait p:first-child{
+  color:var(--ink);
+  font-size:17px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+/* SECTION: full report */
+.report{display:none;}
+.report.on{display:block;}
+.rsec{
+  border-top:1px solid var(--line);
+  padding:28px 0;
+}
+.rsec-h{
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  margin-bottom:17px;
+}
+.rsec-n{
+  font-size:11.5px;
+  color:#b9714f;
+  border:1px solid rgba(122,44,34,.5);
+  border-radius:5px;
+  padding:2px 7px;
+  letter-spacing:.06em;
+  flex:0 0 auto;
+}
+.rsec-t{
+  font-size:17px;
+  font-weight:600;
+  margin:0;
+}
+.dimcard{
+  padding:16px 0;
+  border-bottom:1px dashed rgba(255,255,255,.07);
+}
+.dimcard:last-child{border-bottom:none;padding-bottom:0;}
+.dc-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.dc-name{font-size:15px;font-weight:600;color:var(--ink);}
+.dc-lv{
+  font-size:11.5px;
+  padding:2px 9px;
+  border-radius:99px;
+  flex:0 0 auto;
+}
+.lv-1{color:var(--ok);background:rgba(111,174,142,.1);border:1px solid rgba(111,174,142,.28);}
+.lv-2{color:#bb6a4d;background:var(--accent-soft);border:1px solid rgba(201,107,70,.3);}
+.lv-3{color:#9186b3;background:var(--violet-soft);border:1px solid rgba(157,143,196,.3);}
+.dc-body{font-size:14.5px;color:var(--ink2);line-height:1.9;}
+.trace{
+  padding:15px 16px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+  margin-bottom:11px;
+}
+.trace-q{
+  font-size:12.5px;
+  color:var(--dim);
+  margin-bottom:7px;
+  line-height:1.65;
+}
+.trace-a{
+  font-size:15px;
+  color:var(--ink);
+  margin-bottom:10px;
+  line-height:1.7;
+}
+.trace-a::before{
+  content:"你选了 ";
+  color:#b9714f;
+  font-size:12.5px;
+}
+.trace-i{
+  font-size:13.5px;
+  color:#9186b3;
+  line-height:1.75;
+  padding-top:10px;
+  border-top:1px dashed rgba(255,255,255,.08);
+}
+.card{
+  padding:17px 17px 15px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.018);
+  margin-bottom:12px;
+}
+.card h4{
+  font-size:15px;
+  font-weight:600;
+  margin:0 0 9px;
+  color:#c1714f;
+  line-height:1.55;
+}
+.card p{
+  font-size:14.5px;
+  color:var(--ink2);
+  line-height:1.9;
+  margin-bottom:10px;
+}
+.card p:last-child{margin-bottom:0;}
+.acts{display:flex;flex-direction:column;gap:13px;}
+.act{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.act-n{
+  flex:0 0 auto;
+  width:22px;height:22px;
+  border-radius:6px;
+  background:var(--accent-soft);
+  border:1px solid rgba(201,107,70,.28);
+  color:#b9714f;
+  font-size:11.5px;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:3px;
+}
+.act-b{font-size:14.5px;color:var(--ink2);line-height:1.85;}
+.act-b b{color:var(--ink);font-weight:600;}
+.letter{
+  padding:22px 20px;
+  border-radius:15px;
+  background:linear-gradient(170deg,rgba(157,143,196,.08),rgba(201,107,70,.05));
+  border:1px solid rgba(157,143,196,.18);
+}
+.letter p{
+  font-size:15.5px;
+  line-height:1.95;
+  color:#d8d2c9;
+}
+.letter .sign{
+  display:block;
+  margin-top:15px;
+  font-size:12.5px;
+  color:var(--dim);
+  letter-spacing:.04em;
+}
+.tip{
+  margin-top:20px;
+  padding:17px 16px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.02);
+  font-size:13.5px;
+  color:var(--ink2);
+  line-height:1.9;
+}
+.tip b{color:#c1714f;font-weight:600;}
+.foot{
+  margin-top:28px;
+  text-align:center;
+  font-size:12px;
+  color:var(--dim);
+  line-height:1.95;
+}
+.foot .dis{
+  margin-top:14px;
+  opacity:.75;
+  font-size:11.5px;
+}
+.copybtn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:8px;
+  padding:9px 16px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  color:var(--dim);
+  font-size:13px;
+  min-height:40px;
+}
+.copybtn:active{color:var(--ink2);border-color:var(--ink2);}
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SECTION: hero -->
+  <section id="screen-intro">
+    <div class="hero">
+      <div class="eyebrow">原生家庭情绪体检 · 30 题</div>
+      <h1>你现在的样子，<br>有多少是<span class="hl">那个家</span>留下的？</h1>
+      <p class="lede">这不是一场对父母的审判，也不是让你去恨谁。<br>我们只想陪你看清一件事：那些你一直以为是"<em>我性格就这样</em>"的地方，有多少，其实是小时候学会的生存方式。</p>
+      <div class="heavy">有些委屈，说出来像在抱怨；忍下去，又会在某个夜里回来。</div>
+      <div class="meta">
+        <span>5 个维度</span>
+        <span>约 6 分钟</span>
+        <span>答案没有对错</span>
+        <span>建议一个人做</span>
+      </div>
+      <button class="cta" id="btn-start">开始体检</button>
+      <div class="cta-sub">做完你会得到一份属于你的情绪画像<br>和一句，你可能等了很多年的话</div>
+      <div class="note">
+        <b>先说清楚：</b>这份测评参照「情绪表达、自我价值、边界感、依恋模式、身体记忆」五个维度设计，结果用于自我觉察，<b>不构成心理诊断</b>，也不能替代专业帮助。如果你的痛苦已经影响到吃饭、睡觉和生活，请直接找人，别一个人扛。
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: quiz -->
+  <section id="screen-quiz" class="hidden">
+    <div class="quizbar">
+      <div class="qbar-top">
+        <div class="qbar-left">
+          <button class="btn-back" id="btn-back" aria-label="返回上一题">←</button>
+          <div class="dim-name" id="dim-name">情绪的表达</div>
+        </div>
+        <div class="qcount" id="qcount">1 / 30</div>
+      </div>
+      <div class="track"><i id="track-fill"></i></div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qintro" id="qintro"></div>
+      <h2 class="qtext" id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+  </section>
+
+  <!-- SECTION: gate -->
+  <section id="screen-gate" class="hidden">
+    <div class="gate">
+      <div class="gate-badge">30 / 30 已完成</div>
+      <h2>报告写好了。<br>但它只留给你一个人。</h2>
+      <p class="gate-lede">根据你刚才 30 个真实的选择，你的情绪画像、五个维度的刻度、四道痕迹，还有一封写给你的信——都已经生成完毕。</p>
+      <div class="gate-list">
+        <div class="gate-item"><span>01</span><div>你的情绪主画像与情绪负荷指数</div></div>
+        <div class="gate-item"><span>02</span><div>五个维度逐条拆解：你的每一处反应，是怎么被养出来的</div></div>
+        <div class="gate-item"><span>03</span><div>你身上的 4 道痕迹：来自你自己的答案，一句一句对回去</div></div>
+        <div class="gate-item"><span>04</span><div>关于你的父母：他们为什么会那样，以及哪些不必你负责</div></div>
+        <div class="gate-item"><span>05</span><div>重新养自己一遍：5 件现在就能开始做的事</div></div>
+        <div class="gate-item"><span>06</span><div>写给 18 岁的你：一封只属于你这个画像的信</div></div>
+      </div>
+      <div class="gate-warn">有些话说出来会很重。所以我们先把它锁起来——不是为了拦你，是为了让你在没人打扰的时候，再打开它。</div>
+      <div class="gateform">
+        <label for="gate-input">输入你的一次性解锁码</label>
+        <input class="codeinput" id="gate-input" type="text" inputmode="latin" autocomplete="off" maxlength="12" placeholder="••••••">
+        <button class="gatebtn" id="btn-gate">打开我的报告</button>
+        <div class="err" id="gate-err">解锁码不对，回去确认一下订单里的那串字符。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: result -->
+  <section id="screen-result" class="hidden">
+    <div class="result">
+      <div class="rhead">
+        <div class="rbadge" id="r-roman">I</div>
+        <div class="rkicker">你的情绪体检主画像</div>
+        <h2 class="rname" id="r-name"></h2>
+        <div class="rtags" id="r-tags"></div>
+      </div>
+
+      <div class="load">
+        <span class="load-num" id="r-load">0</span>
+        <span class="load-unit">% 情绪负荷</span>
+      </div>
+      <div class="load-cap" id="r-loadcap">这个数字不代表你有病，它只说明你小时候背了多少不该背的东西。</div>
+
+      <div class="section portrait" id="r-portrait"></div>
+
+      <div class="section">
+        <div class="stitle">你的五个维度轮廓</div>
+        <div class="bars" id="r-bars"></div>
+      </div>
+
+      <!-- SECTION: full report -->
+      <div class="report on" id="report">
+        <div class="rsec">
+          <div class="rsec-h"><span class="rsec-n">01</span><h3 class="rsec-t">五个维度，逐条拆解</h3></div>
+          <div id="r-dims"></div>
+        </div>
+
+        <div class="rsec">
+          <div class="rsec-h"><span class="rsec-n">02</span><h3 class="rsec-t">你身上的 4 道痕迹</h3></div>
+          <p style="font-size:13.5px;color:var(--dim);margin-bottom:15px;">下面这些，全部来自你自己刚才的选择。我没有替你加任何一句。</p>
+          <div id="r-traces"></div>
+        </div>
+
+        <div class="rsec">
+          <div class="rsec-h"><span class="rsec-n">03</span><h3 class="rsec-t">关于你的父母</h3></div>
+          <div id="r-cards"></div>
+        </div>
+
+        <div class="rsec">
+          <div class="rsec-h"><span class="rsec-n">04</span><h3 class="rsec-t">把自己重新养一遍</h3></div>
+          <p style="font-size:13.5px;color:var(--dim);margin-bottom:16px;">既然他们给不了，那就换你来给。</p>
+          <div class="acts" id="r-acts"></div>
+        </div>
+
+        <div class="rsec">
+          <div class="rsec-h"><span class="rsec-n">05</span><h3 class="rsec-t">写给你</h3></div>
+          <div class="letter" id="r-letter"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <button class="copybtn" id="btn-copy">复制我的画像，发给自己</button>
+      </div>
+
+      <div class="tip">
+        <b>如果今晚特别难熬：</b>可以拨打 <b>12356</b>（国家卫健委全国统一心理援助热线，24 小时、公益免费）。想找人说话，说"家里的事"也好，说"就是想哭一会儿"也好，都可以。这不是矫情。
+      </div>
+
+      <div class="foot">
+        原生家庭情绪体检 · 30 题 · 五个维度
+        <div class="dis">本测评为自我觉察工具，结果由你的选择生成，不构成心理诊断、医疗建议或对他人的评价。请勿据此判断任何人"有病"或"有罪"。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: echo -->
+  <div class="echo" id="echo">
+    <div class="echo-inner">
+      <div class="echo-text" id="echo-text"></div>
+      <button class="echo-btn" id="echo-next">继续 →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* SECTION: data */
+var DIMS = [
+  {name:'情绪的表达', intro:'我们先看看，你的情绪在家里，是否被允许流动。'},
+  {name:'自我价值', intro:'接下来，我们找找那个"我不够好"的声音，是从哪儿来的。'},
+  {name:'边界与控制', intro:'这一部分，看看你有没有一个真正属于自己的空间。'},
+  {name:'安全感与依恋', intro:'现在看看，你在关系里的样子。'},
+  {name:'身体与记忆', intro:'最后一部分，我们听听身体在说什么。'}
+];
+
+var QUESTIONS = [
+  /* 1-6 情绪的表达 */
+  {d:0, q:'12 岁以前，你受了委屈大哭时，父母通常是——', insight:'你学到的是：我的眼泪，是麻烦。', o:[
+    {t:'会过来抱我，问我怎么了，耐心哄我。', e:'你的情绪被无条件接纳了。你从小就知道，难过可以说出来。', s:0},
+    {t:'"不许哭！再哭就不要你了。"', e:'恐惧让你学会了憋住。但眼泪从来不是错，它只是需要一个无条件接纳它的人。', s:1},
+    {t:'"这点小事有什么好哭的，真矫情。"', e:'你的感受被否定了。可感受没有"该不该"，它真实发生过。', s:2},
+    {t:'没人管。或者他们自己也在崩溃里，顾不上我。', e:'那种"喊了也没人应"的冷，你记了很久吧。', s:3}
+  ]},
+  {d:0, q:'你生病或受伤（比如摔破膝盖）时，家里的气氛是——', insight:'你学到的是：我不该生病，不该添麻烦。', o:[
+    {t:'又紧张又温柔，马上处理伤口，很心疼我。', e:'被心疼过的身体，长大后更容易相信自己值得被照顾。', s:0},
+    {t:'先骂一句"怎么这么不小心"，然后再处理。', e:'带着责备的关心也是关心，但你被骂的那一刻，疼是孤独的。', s:1},
+    {t:'觉得我添麻烦，耽误了他们的时间。', e:'生病不是你的错。你不需要为自己的存在道歉。', s:2},
+    {t:'几乎没什么反应，我自己去处理。', e:'你很早就学会了自己包扎。但独立，不等于不需要被照顾。', s:3}
+  ]},
+  {d:0, q:'在家里，你被允许表达愤怒吗？', insight:'你学到的是：生气是危险的，会招来惩罚。', o:[
+    {t:'可以，说出来会一起解决。', e:'你的边界是清楚的，你知道"我不高兴"是可以说的话。', s:0},
+    {t:'不敢。发火会被打骂或者惩罚。', e:'愤怒被恐惧堵住了。可愤怒本身不是坏东西，它只是在说"这让我难受"。', s:1},
+    {t:'不敢。他们会比我更生气，或者直接冷战。', e:'你学会了看脸色。这很累吧。', s:2},
+    {t:'已经不生气了，或者生气也没用。', e:'麻木是一种保护色。但你的感受一直都在，只是躲起来了。', s:3}
+  ]},
+  {d:0, q:'父母的情绪状态，给你的感觉是——', insight:'你学到的是：我要随时注意别人的情绪，才能安全。', o:[
+    {t:'稳定，像定海神针，我在家里是放松的。', e:'家里的空气是安全的。这份底气会跟你很久。', s:0},
+    {t:'忽冷忽热像过山车，我得随时小心。', e:'你练就了察言观色的本领。这是天赋，但你也付出了很多力气。', s:1},
+    {t:'焦虑。他们总在担心坏事发生。', e:'你替他们背着那份不安。可那本来不该是你的行李。', s:2},
+    {t:'冷漠，像住在同一个屋檐下的陌生人。', e:'情感链接断了。但这不影响你以后重新学会连接。', s:3}
+  ]},
+  {d:0, q:'当你犯错（打碎碗、考砸了），你的第一反应是——', insight:'你学到的是：犯错，等于完蛋。', o:[
+    {t:'有点担心，但知道会被原谅。', e:'你知道错误是可以被谈的，不必藏起来。', s:0},
+    {t:'极度恐惧，第一反应是想隐瞒或者逃跑。', e:'那个害怕的孩子还在发抖。想告诉他：现在安全了。', s:1},
+    {t:'极度羞耻，觉得自己是个废物。', e:'做错一件事，不等于你这个人错了。这两件事从来不是一回事。', s:2},
+    {t:'无所谓，反正他们也不在乎。', e:'防御机制启动了。但心里那个"想被看见"的部分，应该还在。', s:3}
+  ]},
+  {d:0, q:'你觉得"快乐"是件容易的事吗？', insight:'你学到的是：快乐，是需要资格的。', o:[
+    {t:'是的，挺容易的。', e:'能快乐，是一种被允许的能力。', s:0},
+    {t:'很难。总觉得有点罪恶感，好像我不配开心。', e:'快乐不需要资格审核。你本来就可以开心。', s:1},
+    {t:'很难。必须把所有事做完、表现完美，才敢放松一下。', e:'你太累了。停下来不需要理由。', s:2},
+    {t:'我甚至不太清楚什么是快乐，心里经常是空的。', e:'那不是你没有感情，是长期被忽略之后留下的空白。它可以被慢慢填上。', s:3}
+  ]},
+  /* 7-12 自我价值 */
+  {d:1, q:'父母会拿你和别人比较吗？', insight:'你学到的是：我必须比别人好，才值得被喜欢。', o:[
+    {t:'从不。他们欣赏我本来的样子。', e:'你的自信是有根的。', s:0},
+    {t:'经常。"你看人家多懂事、成绩多好。"', e:'比较是偷走快乐的小偷。你不需要赢过谁，才值得被喜欢。', s:1},
+    {t:'经常，而且是靠贬低我来抬高别人。', e:'那不是你的问题，是他们不知道该怎么表达欣赏。', s:2},
+    {t:'他们懒得比较，直接说我"没出息""笨"。', e:'那是他们的情绪，不是对你下的定义。', s:3}
+  ]},
+  {d:1, q:'你取得好成绩时，父母的反应是——', insight:'你学到的是：我的努力，永远不够。', o:[
+    {t:'真心替我高兴，以我为荣。', e:'被看见的努力，会变成底气。', s:0},
+    {t:'"别骄傲，还得继续努力。"', e:'那种"永远还差一点"的感觉，很消耗人吧。', s:1},
+    {t:'"这不是你应该做的吗。"', e:'你的努力被当成了理所当然。但你熬过的那些夜，是真的。', s:2},
+    {t:'泼冷水："别得意，小心摔跟头。"', e:'你不需要为了让谁满意而活。', s:3}
+  ]},
+  {d:1, q:'你是不是觉得，自己必须"懂事、听话、优秀"，才配被爱？', insight:'你学到的是：爱，是要用表现换的。', o:[
+    {t:'不觉得。我觉得他们爱我本来的样子。', e:'被无条件爱过的人，敢做自己。', s:0},
+    {t:'是的。考得好、够听话的时候，他们才对我和气。', e:'有条件的爱，会让你把"讨好"当成本能。但你值得不用交换的爱。', s:1},
+    {t:'是的。如果我不优秀，就会被丢下。', e:'你不需要完美，才配被留下。', s:2},
+    {t:'我不太清楚什么是爱，我只知道我得先活下去。', e:'你一直在生存模式里。辛苦你了，现在可以试着生活了。', s:3}
+  ]},
+  {d:1, q:'父母说过类似"真后悔生了你""要不是你，我早离婚了"这样的话吗？', insight:'你学到的是：我的存在，是个负担。', o:[
+    {t:'没有。', e:'这样的话，你一次都没听过。', s:0},
+    {t:'气头上说过一两次。', e:'那是他们情绪失控时的气话，不是关于你的判决书。', s:1},
+    {t:'经常说。我觉得自己是个负担。', e:'你不是负担。你是独立的人，你的存在本身就是理由。', s:2},
+    {t:'没说过，但用行动表达了——冷漠、厌恶、不想看见我。', e:'他们的失望是他们的功课，不该由你来交卷。', s:3}
+  ]},
+  {d:1, q:'你觉得自己是个"有价值"的人吗？', insight:'你学到的是：我不行，我不够。', o:[
+    {t:'是的，我挺接纳自己的。', e:'能接纳自己，是很珍贵的能力。', s:0},
+    {t:'不确定，要看别人怎么评价我。', e:'你的价值，不需要别人打分。', s:1},
+    {t:'不觉得。心里总有个声音说"你很差劲"。', e:'那个声音是别人内化到你心里的。它可以被慢慢关小。', s:2},
+    {t:'完全没有价值感，觉得自己像个小丑，或者透明人。', e:'你存在本身就有意义，不需要证明。', s:3}
+  ]},
+  {d:1, q:'拒绝别人不合理的要求时，你会——', insight:'你学到的是：拒绝别人，我就会失去他。', o:[
+    {t:'很坦然，拒绝是正常的。', e:'你知道自己的边界在哪儿。', s:0},
+    {t:'有点内疚，但还是能坚持。', e:'会内疚没关系。你做到了。', s:1},
+    {t:'极度内疚，觉得伤害了对方，甚至害怕被报复。', e:'讨好曾经是你的生存策略。但你现在可以保护自己了。', s:2},
+    {t:'不敢拒绝，只能答应，哪怕自己很委屈。', e:'你的感受很重要，哪怕别人因此不高兴。', s:3}
+  ]},
+  /* 13-18 边界与控制 */
+  {d:2, q:'你的日记、信件或者手机，父母会翻看吗？', insight:'你学到的是：我没有权利拥有秘密。', o:[
+    {t:'不会。他们尊重我的隐私。', e:'被尊重过隐私的人，边界感是完整的。', s:0},
+    {t:'会看，但会先说一声（或者我默认了）。', e:'你的空间有过一点缝隙。', s:1},
+    {t:'偷偷看。被发现还说"我是你妈/你爸，有什么不能看的"。', e:'隐私被踩过去的感觉很难受。你有权拥有秘密。', s:2},
+    {t:'随便翻，甚至念出来当笑话讲。', e:'这是很严重的边界入侵。不是你的错。', s:3}
+  ]},
+  {d:2, q:'你的衣着、发型、兴趣爱好，父母的态度是——', insight:'你学到的是：我的喜好不重要，甚至可耻。', o:[
+    {t:'支持，只要我喜欢就行。', e:'你的审美被允许长出来。', s:0},
+    {t:'会干涉，要求我穿得"得体""像个学生"。', e:'你的审美被压住了。但喜欢什么，本来没有对错。', s:1},
+    {t:'严厉禁止，觉得是不务正业、不正经。', e:'是他们的害怕，限制了你的自由。', s:2},
+    {t:'嘲讽："你穿这样也不好看""像个小丑"。', e:'别信那些话。你本来就很好看。', s:3}
+  ]},
+  {d:2, q:'父母会把你当成情绪垃圾桶，或者另一半的替代品吗？', insight:'你学到的是：我要负责别人的情绪。', o:[
+    {t:'不会。他们有自己的处理方式。', e:'你没有被迫当大人的容器。', s:0},
+    {t:'偶尔抱怨几句，但我能理解。', e:'偶尔的重量，你还能扛。', s:1},
+    {t:'经常跟我倾诉婚姻不幸、生活有多苦，我听完很沉重。', e:'你是孩子，不是拯救者。那个担子可以放下。', s:2},
+    {t:'是的。我必须照顾他们的情绪，不然他们会崩溃。', e:'角色倒置让你太早懂事了。现在，你可以做回孩子。', s:3}
+  ]},
+  {d:2, q:'你和父母意见不一致时，通常——', insight:'你学到的是：我的声音，不会被听见。', o:[
+    {t:'能平等讨论，各让一步。', e:'你的声音在家里是被允许的。', s:0},
+    {t:'会吵，但最后能和好。', e:'争吵不可怕，能修复才重要。你们做到了。', s:1},
+    {t:'不敢开口，必须顺着，否则会有麻烦。', e:'顺从是为了安全。但你的想法，值得被听见。', s:2},
+    {t:'不管我说什么，他们都会用"为你好"堵回来，直到我闭嘴。', e:'那是控制，不是爱。这两件事要分开看。', s:3}
+  ]},
+  {d:2, q:'父母常用"内疚感"来让你听话吗？', insight:'你学到的是：我欠他们，我要还。', o:[
+    {t:'从不。', e:'爱里没有账本。这一点你很清楚。', s:0},
+    {t:'偶尔一句"我这么辛苦都是为了你"。', e:'这句话很重，但不该全压在你身上。', s:1},
+    {t:'经常。"你不听话就是不孝顺""白养你了"。', e:'孝顺不等于事事顺从。道德枷锁不该由你来背。', s:2},
+    {t:'一直如此。我觉得我欠他们一辈子，必须牺牲自己来还。', e:'生命是礼物，不是债务。', s:3}
+  ]},
+  {d:2, q:'现在，父母还会随意干涉你的决定（专业、工作、恋爱）吗？', insight:'你学到的是：我的人生，不由我决定。', o:[
+    {t:'不会。我有完全的自主权。', e:'你人生的方向盘，在自己手上。', s:0},
+    {t:'会提建议，但最后我做主。', e:'能听建议也能自己决定，这是很好的状态。', s:1},
+    {t:'会强烈干涉，甚至用"断绝关系""我病了"来威胁。', e:'这种缠绕让人窒息。脐带可以一点点剪开。', s:2},
+    {t:'我几乎没法自己做决定。必须听他们的，否则我会很焦虑。', e:'力量是可以找回来的。你比自己以为的更有能力。', s:3}
+  ]},
+  /* 19-24 安全感与依恋 */
+  {d:3, q:'在亲密关系里，你会经常担心被抛弃吗？', insight:'你学到的是：爱，随时会消失。', o:[
+    {t:'不太担心。我比较有安全感。', e:'你相信关系是稳的。', s:0},
+    {t:'偶尔。对方一冷淡我就会不安。', e:'适度在意，很正常。', s:1},
+    {t:'经常。我会反复确认他爱不爱我，甚至故意闹一闹。', e:'那种被丢下的恐惧太深了。但现在的你，已经有人在身边了。', s:2},
+    {t:'我根本不敢进入亲密关系，怕受伤。', e:'保护自己没有错。但试着留一条门缝，也没关系。', s:3}
+  ]},
+  {d:3, q:'你觉得很难信任别人吗？', insight:'你学到的是：靠太近，会受伤。', o:[
+    {t:'不难。我愿意先相信人。', e:'信任的能力，你保留下来了。', s:0},
+    {t:'有点难，需要时间观察。', e:'谨慎是成熟，不是问题。', s:1},
+    {t:'很难。总觉得别人接近我都是有目的的。', e:'因为最该无条件对你好的人，曾经伤害过你。', s:2},
+    {t:'完全不信。只有靠自己最安全。', e:'独立是你的铠甲。偶尔卸下来一点，也不会出事。', s:3}
+  ]},
+  {d:3, q:'伴侣或者朋友犯错时，你的反应是——', insight:'你学到的是：冲突，意味着关系结束。', o:[
+    {t:'沟通，把事情解决掉。', e:'你能把人和事分开。', s:0},
+    {t:'会生气，但能原谅。', e:'情绪过去了还能修复，这是健康的样子。', s:1},
+    {t:'非常愤怒，忍不住翻旧账，心里想"我就知道你不爱我"。', e:'那是旧伤被碰到了。不是对方的错，也不是你的错。', s:2},
+    {t:'冷战，或者直接断联、拉黑。', e:'回避是一种保护。但真正的解药，是连接。', s:3}
+  ]},
+  {d:3, q:'你是不是觉得，自己必须"有用、付出"，别人才会喜欢你？', insight:'你学到的是：我必须有用，才配留下。', o:[
+    {t:'不觉得。', e:'你相信被喜欢不需要理由。', s:0},
+    {t:'偶尔会有这种念头。', e:'能觉察到，就已经在松动它了。', s:1},
+    {t:'是的。我习惯讨好，不敢麻烦别人。', e:'你不需要讨好任何人。麻烦别人，也是一种亲密。', s:2},
+    {t:'是的。如果我不付出，我就没有价值。', e:'你的价值在于"你是谁"，不在于"你做了什么"。', s:3}
+  ]},
+  {d:3, q:'面对冲突，你的第一反应是——', insight:'你学到的是：冲突太可怕，我应付不了。', o:[
+    {t:'想办法解决问题。', e:'你有面对冲突的能力。', s:0},
+    {t:'想逃避，不想面对。', e:'回避有时是缓冲。允许自己慢一点。', s:1},
+    {t:'整个人僵住，大脑一片空白。', e:'那是创伤反应。你现在已经长大了，可以慢慢应对。', s:2},
+    {t:'一下子爆发，歇斯底里，控制不住。', e:'那是心里那个小孩在求救。抱抱他。', s:3}
+  ]},
+  {d:3, q:'你觉得自己和周围的人"不一样"吗？', insight:'你学到的是：我不属于任何地方。', o:[
+    {t:'没有，我挺合群的。', e:'你在人群里是自在的。', s:0},
+    {t:'偶尔会，但很快能融进去。', e:'偶尔的格格不入，人人都有。', s:1},
+    {t:'经常。觉得没人真的懂我，很孤独。', e:'孤独很常见。但同频的人是存在的。', s:2},
+    {t:'一直如此。觉得自己是个异类，甚至怪物。', e:'你不是异类。你只是还没遇到能读懂你的那群人。', s:3}
+  ]},
+  /* 25-30 身体与记忆 */
+  {d:4, q:'你有过查不出原因的躯体疼痛吗（头痛、胃痛、背痛）？', insight:'你学到的是：连我的身体，也不安全。', o:[
+    {t:'没有。', e:'你的身体是放松的。', s:0},
+    {t:'偶尔。压力大的时候会有。', e:'压力会写在身体上。注意休息。', s:1},
+    {t:'经常。身体总是紧绷的。', e:'身体记住了那些没说出口的东西。试着让它松一点。', s:2},
+    {t:'有，甚至有过伤害自己的行为。', e:'痛苦确实太重了。请一定温柔对待这具身体，它是你唯一要住一辈子的地方。', s:3}
+  ]},
+  {d:4, q:'你会经常做噩梦，或者梦到被追赶、很无助的场景吗？', insight:'你学到的是：危险，随时会来。', o:[
+    {t:'很少。', e:'你的睡眠是安稳的。', s:0},
+    {t:'偶尔。', e:'偶尔的梦，不用太在意。', s:1},
+    {t:'经常。还会梦到小时候的场景。', e:'潜意识在试着消化那些情绪。', s:2},
+    {t:'总是。睡眠质量很差。', e:'安全感可以被重新建立。从一件小事开始。', s:3}
+  ]},
+  {d:4, q:'听到某些词（"笨""滚""废物"）时，你会——', insight:'你学到的是：一句话，就能把我打回原形。', o:[
+    {t:'没什么感觉。', e:'这些词对你不构成威胁了。', s:0},
+    {t:'有点不舒服。', e:'不舒服是正常的提醒。', s:1},
+    {t:'瞬间被击中，情绪崩溃或者身体发抖。', e:'那是被按到了旧伤口，不是你脆弱。', s:2},
+    {t:'会解离，感觉灵魂出窍、一切不真实。', e:'那是身体在极度防御。现在的你，是安全的。', s:3}
+  ]},
+  {d:4, q:'你很难放松下来，总处在"备战状态"吗？', insight:'你学到的是：一放松，就会出事。', o:[
+    {t:'不难，我挺松弛的。', e:'松弛是很珍贵的能力。', s:0},
+    {t:'偶尔。忙起来会紧张。', e:'适度的紧张，是正常的。', s:1},
+    {t:'很难。总觉得有坏事要发生。', e:'过度警觉是活下来的本能。但现在，警报可以调小声一点。', s:2},
+    {t:'完全不能放松，时刻紧绷，连休息都在消耗。', e:'你太累了。允许自己停下来，天不会塌。', s:3}
+  ]},
+  {d:4, q:'想到"回家"，你的感觉是——', insight:'你学到的是：家，不是避风港。', o:[
+    {t:'期待，温暖。', e:'家对你是充电的地方。', s:0},
+    {t:'平淡，像例行公事。', e:'不热烈，也不难受。', s:1},
+    {t:'抗拒。不想面对那种气氛。', e:'你的直觉在保护你。', s:2},
+    {t:'恐惧，甚至身体会不舒服（想吐、发抖、心慌）。', e:'身体比脑子诚实。不想回，就先不回。', s:3}
+  ]},
+  {d:4, q:'如果可以回到过去，面对那个小小的自己，你最想说什么？', scoreless:true, o:[
+    {t:'"谢谢你，撑到了现在，我才有了今天。"', e:'你在和自己和解。这很难得。', s:0},
+    {t:'"别怕，以后会好的。"', e:'你已经在成为自己的靠山了。', s:0},
+    {t:'"对不起，让你受委屈了。以后我保护你。"', e:'这一句道歉，请由现在的你，认真地对过去的自己说。', s:0},
+    {t:'"快跑。离开那里。"', e:'想逃不是背叛，是求生。', s:0}
+  ]}
+];
+
+var RESULTS = {
+  breaker:{
+    roman:'I', name:'清醒的破壁者', tags:['早醒','独立','格格不入'],
+    loadtip:'你身上最重的不是伤，是"看清了却没人能说"。',
+    body:[
+      '亲爱的，你活成了一道光。',
+      '从你的选择里，我看到了一个坚定、独立、自我认知很高的灵魂。你似乎比身边的同龄人更早看透了生活的本质，甚至早于你父母完成了自我觉醒。',
+      '你不想重复他们的命运。你在很用力地，打碎那个叫"原生家庭"的壳。',
+      '请继续相信你自己。你不需要害怕什么，因为你完全有能力为自己的一切行为负责。',
+      '你的认知已经高于身边很多人。这种孤独，是强者的必修课。',
+      '往前走吧。你的未来由你自己定义，没有人能真的困住你。'
+    ],
+    letter:['你不需要谁批准，才配拥有自己的人生。','你已经看见了。看见之后就没法再假装看不见，这很辛苦，但这也是你唯一的出口。','你不必等到和谁和解了，才允许自己过得好。']
+  },
+  bearer:{
+    roman:'II', name:'温柔的承担者', tags:['懂事','体贴','委屈自己'],
+    loadtip:'你把最柔软的部分，拿去垫了别人的情绪。',
+    body:[
+      '亲爱的，你辛苦了。你太温柔了。',
+      '从你的选择里，我仿佛看见一个体面、善良、总替别人着想的你。',
+      '在这个家里，你似乎更像那个"母亲"——你在照顾父母的情绪，在努力维持表面的和平。',
+      '你把所有委屈都咽了下去，只为了做一个"好孩子"。',
+      '但请你看见：你也是那个需要被照顾的孩子啊。',
+      '你太缺"配得感"了，总觉得自己不够好、不配得到。',
+      '不是的。你得到的一切，都是你应得的。',
+      '请看见自己在生命里的那些努力与付出。你值得被温柔对待，就像你一直对待这个世界那样。'
+    ],
+    letter:['下次想哭的时候，别先道歉。','"懂事"这两个字你背了太久，它不是你的名字，只是一件你小时候不得不穿上的外套。','现在可以脱下来了。脱下来，你还是你。']
+  },
+  wanderer:{
+    roman:'III', name:'孤独的流浪者', tags:['隐形的孩子','疏离','独自消化'],
+    loadtip:'你不是没有情绪，是没人无条件接纳你。',
+    body:[
+      '亲爱的，那个独自长大的孩子，抱抱你。',
+      '从你的选择里，我感到一阵心疼。',
+      '你似乎总是那个"隐形"的孩子：需求被忽略，声音被淹没。',
+      '你学会了不麻烦别人，学会了独自消化所有情绪，把自己包裹得很紧。',
+      '那种孤独感，一定很冷吧。',
+      '但请相信，你并不孤单。',
+      '你现在的独立和坚强，是那段时光给你的勋章。',
+      '试着留一条门缝，去建立属于你的连接。你值得拥有真正懂你的朋友和爱。'
+    ],
+    letter:['有人愿意听你说话，这不叫麻烦别人。','你太习惯一个人了，习惯到别人靠近时会先紧张——那不是你的问题，那是很久以前的你在保护你。','现在可以试试，只说一句"我今天有点难受"。']
+  },
+  sensor:{
+    roman:'IV', name:'敏感的觉察者', tags:['高敏感','内耗','容易自责'],
+    loadtip:'你能接到所有人的情绪，除了自己的。',
+    body:[
+      '亲爱的，你的敏感是天赋，不是缺陷。',
+      '从你的选择里，我知道你有一颗细腻、丰富、容易共情的心。',
+      '你能捕捉到别人察觉不到的情绪，能感受到空气里极细微的波动。',
+      '但这也让你容易内耗，总把别人的错误揽到自己身上。',
+      '请停止自责。那不是你的错。',
+      '你的敏感让你看得见世界的美，也看得见别人的苦。',
+      '试着把这份敏感，先用来爱自己。给自己多一点宽容——你不需要那么完美。'
+    ],
+    letter:['你感受到的那些，都是真的。','你没有想太多。你只是接收得比大多数人多，而小时候没有人无条件接纳这些感受。','所以现在你自己学：不是所有情绪，都需要你来负责。']
+  },
+  survivor:{
+    roman:'V', name:'坚韧的幸存者', tags:['警觉','硬撑','活下来了'],
+    loadtip:'你的身体一直在替你打仗，已经打了很多年。',
+    body:[
+      '亲爱的，你能活到今天，本身就很了不起。',
+      '从你的选择里，我知道你经历了一场很长的"战争"。',
+      '恐惧、压抑，甚至暴力，让你不得不穿上厚重的铠甲，时刻准备战斗或者逃跑。',
+      '你比任何人都懂生存有多难，也比任何人都渴望安全。',
+      '你能走到今天，真的非常、非常不容易。',
+      '那些创伤是别人强加给你的，不属于你。',
+      '现在，你安全了。试着慢慢卸下铠甲，哪怕只是一点点。',
+      '你比想象中更强大。哪怕失败了，也有人给你兜底。'
+    ],
+    letter:['警报已经过去了。慢慢来。','如果此刻的你还在一个不安全的环境里，请先照顾好自己：找到可以求助的人，记住 12356。','活下去从来不是耻辱，它是你做过最勇敢的事。']
+  },
+  lucky:{
+    roman:'VI', name:'被滋养的幸运儿', tags:['有底气','安全感','被托举'],
+    loadtip:'你身上的松弛，是很多人一辈子都在补的课。',
+    body:[
+      '亲爱的，你真棒。',
+      '从你的选择里，我为你感到高兴。',
+      '你在一个相对包容、有爱的环境里长大，所以你有自信，也有底气。',
+      '你心里有一个稳固的"安全基地"，这让你敢去探索世界，也懂得怎么爱别人。',
+      '请继续保有这份"被爱"的能力。',
+      '如果偶尔迷茫，记得回头看——那份爱一直在你身后。',
+      '你是对的。相信自己，大胆往前走吧。'
+    ],
+    letter:['把这份底气，也分一点给身边的人。','你可能是朋友圈里那个"不懂别人为什么那么累"的人。不用懂，只要别评判。','有人在你身边，却没人无条件接纳他的时候，你可以做那个人。']
+  }
+};
+
+var DIM_READ = {
+  emotion:[
+    '你的情绪在家里是能流动的：难过时有人无条件接纳你，生气也可以说出来。这是很多人一辈子都没得到过的东西。你后来敢表达、敢示弱，都来自这里。',
+    '你有一部分情绪被允许，另一部分被要求收起来。所以你常常先判断"这个场合能不能哭"，然后才决定要不要难过。这种自我审查，是练出来的，不是天生的。',
+    '你很早就学会了把情绪咽回去。因为表达换来的是责备、嘲讽，或者更冷的沉默。于是你成了那个"很懂事、从来不闹"的孩子——代价是，你到现在都不太敢说自己难受。'
+  ],
+  worth:[
+    '你身上有一个比较稳的底气：我值得。即使做得不够好，你也不太会怀疑自己这个人的价值。',
+    '你的价值感一半来自自己，一半挂在别人的评价上。别人一句否定，你能难受一整天。',
+    '你心里住着一个很严厉的声音，它总说"你还不够好"。这个声音不是你天生的，是有人在你还小的时候，反复说给你听的。它现在住在你脑子里，但它不是事实。'
+  ],
+  boundary:[
+    '你的空间是被尊重的。日记、手机、朋友、爱好，你有权自己决定。',
+    '你的边界有点模糊：有些事你能做主，有些事他们伸手进来，你不好意思拦。',
+    '你的边界长期被踩。他们翻你的东西、替你决定、用"为你好"堵住你的嘴。所以你到现在都不太确定——哪些事，我本来就有权自己决定？'
+  ],
+  attachment:[
+    '你在关系里是有安全感的。你相信别人不会随便走，也敢依赖别人。',
+    '你在关系里比较谨慎，需要时间确认对方可靠，但确认之后你能放松下来。',
+    '你在关系里总是紧绷的：怕被抛下，怕被利用，怕靠太近会受伤。所以你要么拼命确认，要么提前把人推远。这两种反应，说的都是同一句话——"我怕再一次被丢下。"'
+  ],
+  body:[
+    '你的身体是松弛的。睡得着，也放得下。',
+    '压力大的时候，身体会提醒你：睡不着、胃不舒服、肩颈发紧。它在替你说话。',
+    '你的身体一直在替你扛。那些查不出原因的疼、做不完的噩梦、听到某句话就发抖——不是你想太多，是身体记住了当时发生了什么。它一直在保护你。'
+  ]
+};
+
+var CARDS = [
+  {h:'关于"有钱人家孩子"的真相',
+   ps:['你羡慕那些"有钱人家孩子"的自信、勇敢、有审美。但你不知道的是，这些不是"钱"给的，是"认知"给的。',
+       '他们的父母懂得"托举"，而不是"打压"；懂得"允许"，而不是"禁止"；懂得"审美"，而不是"实用"。',
+       '你缺的从来不是钱，是那份"我值得"的底气。']},
+  {h:'关于父母认知的局限',
+   ps:['你的父母并不是"坏"，他们只是"弱"。他们被困在自己的认知茧房里，用他们父母对待他们的方式，笨拙而残忍地对待你。',
+       '他们恐惧失控，所以试图控制你；他们内心匮乏，所以给不出丰盈的爱。',
+       '承认父母的平凡与局限，是你成年的第一课。']},
+  {h:'关于你为什么还在痛',
+   ps:['你之所以痛，是因为你还在等他们改变。你等他们变成"别人家的父母"，等他们理解你的梦想，等他们给你一句肯定的话。',
+       '但真相是：他们给不了你没有的东西。',
+       '停止向一口枯井打水，是你止损的开始。']},
+  {h:'关于靠自己',
+   ps:['既然靠不住，那就把自己当成自己的父母，重新养一遍。这不是狠话，这是可行的方案。']}
+];
+
+var ACTS = [
+  {b:'认知突围', t:'多读书，多见世面。别让他们的经验，成为你的天花板。你的人生半径，不该由没走出过县城的人来划定。'},
+  {b:'审美重建', t:'去接触美的东西。看一幅画，听一首完整的歌，把房间收拾成你喜欢的样子。"好看"不是浪费，那是你在告诉自己：我值得好的。'},
+  {b:'自信重建', t:'从小事开始积累成功经验。今天按时起床，明天把一件事做完。每一次"我做到了"，都在给那个残缺的地基补一块砖。'},
+  {b:'情绪重建', t:'练习说出"我现在有点难过"。哪怕先对备忘录说，对朋友说。情绪被命名、被说出来，就不再只住在你身体里。'},
+  {b:'边界重建', t:'从一个最小的"不"开始。今天不想接的电话，可以不接。你不需要为每一次拒绝写检讨。'}
+];
+</script>
+
+<script>
+/* SECTION: state */
+var state = {i:0, answers:[], res:null, built:false, timer:null};
+(function(){ for(var k=0;k<QUESTIONS.length;k++){ state.answers.push(null); } })();
+
+var elIntro = document.getElementById('screen-intro');
+var elQuiz = document.getElementById('screen-quiz');
+var elGate = document.getElementById('screen-gate');
+var elResult = document.getElementById('screen-result');
+var elQcard = document.getElementById('qcard');
+var elQintro = document.getElementById('qintro');
+var elQtext = document.getElementById('qtext');
+var elOpts = document.getElementById('opts');
+var elDimName = document.getElementById('dim-name');
+var elQcount = document.getElementById('qcount');
+var elTrack = document.getElementById('track-fill');
+var elEcho = document.getElementById('echo');
+var elEchoText = document.getElementById('echo-text');
+
+/* 弹窗自动继续：原 3.4s，延长 50% → 5.1s */
+var ECHO_MS = 5100;
+
+/* SECTION: quiz flow */
+function show(screen){
+  elIntro.classList.add('hidden');
+  elQuiz.classList.add('hidden');
+  elGate.classList.add('hidden');
+  elResult.classList.add('hidden');
+  screen.classList.remove('hidden');
+}
+
+function startQuiz(){
+  state.i = 0;
+  for(var k=0;k<state.answers.length;k++){ state.answers[k] = null; }
+  state.res = null;
+  state.built = false;
+  show(elQuiz);
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+  var idx = state.i;
+  var q = QUESTIONS[idx];
+  var dim = DIMS[q.d];
+
+  elDimName.textContent = dim.name;
+  elQcount.textContent = (idx+1) + ' / ' + QUESTIONS.length;
+  elTrack.style.width = ((idx)/QUESTIONS.length*100) + '%';
+  elQintro.textContent = dim.intro;
+  elQtext.textContent = q.q;
+
+  while(elOpts.firstChild){ elOpts.removeChild(elOpts.firstChild); }
+  var letters = ['A','B','C','D'];
+  for(var i=0;i<q.o.length;i++){
+    (function(oi){
+      var btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.type = 'button';
+      if(state.answers[idx] === oi){ btn.className = 'opt sel'; }
+      var badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = letters[oi];
+      var txt = document.createElement('span');
+      txt.textContent = q.o[oi].t;
+      btn.appendChild(badge);
+      btn.appendChild(txt);
+      btn.addEventListener('click', function(){ choose(oi); });
+      elOpts.appendChild(btn);
+    })(i);
+  }
+
+  elQcard.classList.remove('in');
+  void elQcard.offsetWidth;
+  elQcard.classList.add('in');
+  window.scrollTo(0,0);
+}
+
+function choose(oi){
+  var idx = state.i;
+  state.answers[idx] = oi;
+  var nodes = elOpts.children;
+  for(var i=0;i<nodes.length;i++){
+    nodes[i].className = (i===oi) ? 'opt sel' : 'opt';
+  }
+  elEchoText.textContent = QUESTIONS[idx].o[oi].e;
+  elEcho.classList.add('on');
+  if(state.timer){ clearTimeout(state.timer); }
+  state.timer = setTimeout(advance, ECHO_MS);
+}
+
+function advance(){
+  if(state.timer){ clearTimeout(state.timer); state.timer = null; }
+  elEcho.classList.remove('on');
+  if(state.i >= QUESTIONS.length-1){
+    finish();
+    return;
+  }
+  state.i++;
+  renderQuestion();
+}
+
+function goBack(){
+  if(state.timer){ clearTimeout(state.timer); state.timer = null; }
+  elEcho.classList.remove('on');
+  if(state.i === 0){ show(elIntro); return; }
+  state.i--;
+  renderQuestion();
+}
+
+/* SECTION: scoring */
+function computeResult(){
+  var ans = state.answers;
+  var dimScore = [0,0,0,0,0];
+  var dimMax = [18,18,18,18,15];
+  var maxTotal = 87;
+  var d, i;
+  for(i=0;i<QUESTIONS.length;i++){
+    var q = QUESTIONS[i];
+    if(q.scoreless){ continue; }
+    if(ans[i] === null){ continue; }
+    dimScore[q.d] += q.o[ans[i]].s;
+  }
+  var total = 0;
+  for(d=0; d<5; d++){ total += dimScore[d]; }
+  var n = [];
+  for(d=0; d<5; d++){ n.push(dimScore[d] / dimMax[d]); }
+
+  var selfHarm = (ans[24] === 3);
+  var key = 'lucky';
+
+  if(total <= 22 && !selfHarm){
+    key = 'lucky';
+  } else {
+    var breaker = n[2]*30 + n[0]*8
+      + (ans[15]===1?10:0) + (ans[15]===3?13:0)
+      + (ans[17]===2?9:0)
+      + (ans[12]>=2?8:0) + (ans[13]>=2?6:0) + (ans[16]>=2?6:0)
+      + (ans[29]===3?10:0);
+
+    var bearer = n[1]*30 + n[2]*18 + n[0]*8
+      + (ans[8]>=2?10:0) + (ans[11]>=2?10:0) + (ans[14]>=2?10:0)
+      + (ans[21]>=2?10:0) + (ans[16]>=2?6:0) + (ans[1]===2?5:0);
+
+    var wanderer = n[3]*34 + n[0]*14
+      + (ans[18]===3?12:0) + (ans[19]>=2?10:0) + (ans[20]===3?8:0)
+      + (ans[23]>=2?10:0) + (ans[3]===3?6:0) + (ans[1]===3?5:0);
+
+    var sensor = n[0]*18 + n[1]*22
+      + (ans[4]>=2?8:0) + (ans[10]>=1?8:0) + (ans[22]===2?13:0)
+      + (ans[26]>=1?10:0) + ((ans[5]===1||ans[5]===2)?6:0) + (ans[23]===2?6:0);
+
+    var survivor = n[4]*34 + n[0]*12 + n[2]*8
+      + (selfHarm?15:0) + (ans[25]>=2?8:0) + (ans[26]>=2?8:0)
+      + (ans[27]>=2?8:0) + (ans[28]===3?8:0);
+
+    var pool = [
+      {k:'survivor', v:survivor},
+      {k:'bearer', v:bearer},
+      {k:'wanderer', v:wanderer},
+      {k:'sensor', v:sensor},
+      {k:'breaker', v:breaker}
+    ];
+    var best = pool[0];
+    for(var p=1;p<pool.length;p++){ if(pool[p].v > best.v){ best = pool[p]; } }
+    key = best.k;
+    if(total <= 32 && best.v < 34){ key = 'lucky'; }
+  }
+
+  return {
+    key:key,
+    total:total,
+    maxTotal:maxTotal,
+    dimScore:dimScore,
+    dimNorm:n
+  };
+}
+
+/* SECTION: finish -> gate */
+function finish(){
+  if(state.timer){ clearTimeout(state.timer); state.timer = null; }
+  elEcho.classList.remove('on');
+  state.res = computeResult();
+  state.built = false;
+  var input = document.getElementById('gate-input');
+  input.value = '';
+  document.getElementById('gate-err').classList.remove('on');
+  show(elGate);
+  window.scrollTo(0,0);
+  setTimeout(function(){ try{ input.focus(); }catch(e){} }, 260);
+}
+
+/* SECTION: gate unlock */
+var UNLOCK_CODE = '652149';
+function gateUnlock(){
+  var v = document.getElementById('gate-input').value.trim();
+  if(v === UNLOCK_CODE){
+    document.getElementById('gate-err').classList.remove('on');
+    if(!state.built){
+      renderResult(state.res);
+      renderReport();
+      state.built = true;
+    }
+    show(elResult);
+    window.scrollTo(0,0);
+  } else {
+    document.getElementById('gate-err').classList.add('on');
+  }
+}
+
+/* SECTION: result render */
+function renderResult(res){
+  var R = RESULTS[res.key];
+  document.getElementById('r-roman').textContent = R.roman;
+  document.getElementById('r-name').textContent = R.name;
+
+  var tagBox = document.getElementById('r-tags');
+  while(tagBox.firstChild){ tagBox.removeChild(tagBox.firstChild); }
+  for(var t=0;t<R.tags.length;t++){
+    var sp = document.createElement('span');
+    sp.textContent = R.tags[t];
+    tagBox.appendChild(sp);
+  }
+
+  var load = Math.round(res.total / res.maxTotal * 100);
+  document.getElementById('r-load').textContent = load;
+  document.getElementById('r-loadcap').textContent = R.loadtip + ' 这个数字不代表你有病，它只说明你小时候背了多少不该背的东西。';
+
+  var port = document.getElementById('r-portrait');
+  while(port.firstChild){ port.removeChild(port.firstChild); }
+  for(var b=0;b<R.body.length;b++){
+    var pp = document.createElement('p');
+    pp.textContent = R.body[b];
+    port.appendChild(pp);
+  }
+
+  var barBox = document.getElementById('r-bars');
+  while(barBox.firstChild){ barBox.removeChild(barBox.firstChild); }
+  for(var d=0; d<5; d++){
+    var row = document.createElement('div');
+    row.className = 'bar-row';
+
+    var top = document.createElement('div');
+    top.className = 'bar-top';
+    var nm = document.createElement('b');
+    nm.textContent = DIMS[d].name;
+    var lv = document.createElement('i');
+    var pct = Math.round(res.dimNorm[d]*100);
+    lv.textContent = pct + '%';
+    top.appendChild(nm);
+    top.appendChild(lv);
+
+    var bg = document.createElement('div');
+    bg.className = 'bar-bg';
+    var fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    bg.appendChild(fill);
+
+    row.appendChild(top);
+    row.appendChild(bg);
+    barBox.appendChild(row);
+
+    (function(f, v){
+      setTimeout(function(){ f.style.width = v + '%'; }, 140);
+    })(fill, Math.max(3, pct));
+  }
+}
+
+/* SECTION: report render */
+function renderReport(){
+  var res = state.res;
+  var R = RESULTS[res.key];
+
+  /* 维度解读 */
+  var dimBox = document.getElementById('r-dims');
+  while(dimBox.firstChild){ dimBox.removeChild(dimBox.firstChild); }
+  var dimKeys = ['emotion','worth','boundary','attachment','body'];
+  for(var d=0; d<5; d++){
+    var norm = res.dimNorm[d];
+    var lv = norm < 0.34 ? 0 : (norm < 0.67 ? 1 : 2);
+    var lvText = ['轻微','中等','明显'][lv];
+    var lvClass = ['lv-1','lv-2','lv-3'][lv];
+
+    var card = document.createElement('div');
+    card.className = 'dimcard';
+
+    var head = document.createElement('div');
+    head.className = 'dc-head';
+    var nm = document.createElement('div');
+    nm.className = 'dc-name';
+    nm.textContent = DIMS[d].name;
+    var badge = document.createElement('div');
+    badge.className = 'dc-lv ' + lvClass;
+    badge.textContent = lvText;
+    head.appendChild(nm);
+    head.appendChild(badge);
+
+    var body = document.createElement('div');
+    body.className = 'dc-body';
+    body.textContent = DIM_READ[dimKeys[d]][lv];
+
+    card.appendChild(head);
+    card.appendChild(body);
+    dimBox.appendChild(card);
+  }
+
+  /* 四道痕迹：从最重的答案里取 */
+  var cands = [];
+  for(var i=0;i<QUESTIONS.length;i++){
+    if(QUESTIONS[i].scoreless){ continue; }
+    var a = state.answers[i];
+    if(a === null){ continue; }
+    var s = QUESTIONS[i].o[a].s;
+    if(s >= 2){
+      cands.push({idx:i, ai:a, s:s});
+    }
+  }
+  cands.sort(function(x,y){
+    if(y.s !== x.s){ return y.s - x.s; }
+    return x.idx - y.idx;
+  });
+  var picked = cands.slice(0,4);
+  var traceBox = document.getElementById('r-traces');
+  while(traceBox.firstChild){ traceBox.removeChild(traceBox.firstChild); }
+  if(picked.length === 0){
+    var emptyP = document.createElement('p');
+    emptyP.style.fontSize = '14.5px';
+    emptyP.style.color = 'var(--ink2)';
+    emptyP.textContent = '这一次，你的答案里没有留下太重的痕迹。可能在你的成长里，确实有一些部分被无条件接纳了。这是一件很值得高兴的事。';
+    traceBox.appendChild(emptyP);
+  } else {
+    for(var p=0;p<picked.length;p++){
+      var item = picked[p];
+      var q = QUESTIONS[item.idx];
+      var box = document.createElement('div');
+      box.className = 'trace';
+
+      var qd = document.createElement('div');
+      qd.className = 'trace-q';
+      qd.textContent = '第 ' + (item.idx+1) + ' 题 · ' + q.q;
+
+      var ad = document.createElement('div');
+      ad.className = 'trace-a';
+      ad.textContent = q.o[item.ai].t;
+
+      var id = document.createElement('div');
+      id.className = 'trace-i';
+      id.textContent = q.insight;
+
+      box.appendChild(qd);
+      box.appendChild(ad);
+      box.appendChild(id);
+      traceBox.appendChild(box);
+    }
+  }
+
+  /* 关于父母 */
+  var cardBox = document.getElementById('r-cards');
+  while(cardBox.firstChild){ cardBox.removeChild(cardBox.firstChild); }
+  for(var c=0;c<CARDS.length;c++){
+    var cd = document.createElement('div');
+    cd.className = 'card';
+    var h4 = document.createElement('h4');
+    h4.textContent = CARDS[c].h;
+    cd.appendChild(h4);
+    for(var ps=0;ps<CARDS[c].ps.length;ps++){
+      var pEl = document.createElement('p');
+      pEl.textContent = CARDS[c].ps[ps];
+      cd.appendChild(pEl);
+    }
+    cardBox.appendChild(cd);
+  }
+
+  /* 行动 */
+  var actBox = document.getElementById('r-acts');
+  while(actBox.firstChild){ actBox.removeChild(actBox.firstChild); }
+  for(var a2=0;a2<ACTS.length;a2++){
+    var act = document.createElement('div');
+    act.className = 'act';
+    var num = document.createElement('div');
+    num.className = 'act-n';
+    num.textContent = (a2+1);
+    var ab = document.createElement('div');
+    ab.className = 'act-b';
+    var strong = document.createElement('b');
+    strong.textContent = ACTS[a2].b + '：';
+    ab.appendChild(strong);
+    ab.appendChild(document.createTextNode(ACTS[a2].t));
+    act.appendChild(num);
+    act.appendChild(ab);
+    actBox.appendChild(act);
+  }
+
+  /* 信 */
+  var letterBox = document.getElementById('r-letter');
+  while(letterBox.firstChild){ letterBox.removeChild(letterBox.firstChild); }
+  for(var l=0;l<R.letter.length;l++){
+    var lp = document.createElement('p');
+    lp.textContent = R.letter[l];
+    letterBox.appendChild(lp);
+  }
+  var sign = document.createElement('span');
+  sign.className = 'sign';
+  sign.textContent = '—— 写给此刻的你';
+  letterBox.appendChild(sign);
+}
+
+/* SECTION: events */
+document.getElementById('btn-start').addEventListener('click', startQuiz);
+document.getElementById('btn-back').addEventListener('click', goBack);
+document.getElementById('echo-next').addEventListener('click', advance);
+document.getElementById('btn-gate').addEventListener('click', gateUnlock);
+document.getElementById('gate-input').addEventListener('keydown', function(ev){
+  if(ev.key === 'Enter'){ gateUnlock(); }
+});
+
+document.getElementById('btn-copy').addEventListener('click', function(){
+  var res = state.res || computeResult();
+  var R = RESULTS[res.key];
+  var txt = '我的原生家庭情绪体检结果：「' + R.name + '」\n'
+    + '情绪负荷 ' + Math.round(res.total/res.maxTotal*100) + '%\n'
+    + R.body[1] + '\n'
+    + '（做完 30 题，我第一次看清自己身上哪些东西是被养出来的。）';
+  var done = function(){
+    var btn = document.getElementById('btn-copy');
+    var old = '复制我的画像，发给自己';
+    btn.textContent = '已复制 ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1800);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+  } else {
+    fallbackCopy(txt, done);
+  }
+});
+
+function fallbackCopy(txt, cb){
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); cb(); }catch(e){ alert('长按复制这段文字：\n\n' + txt); }
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
